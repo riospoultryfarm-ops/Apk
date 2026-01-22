@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Pertolongan Pertama</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e8f5e8;
+            border-left: 5px solid #4CAF50;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 5px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .warning {
+            color: red;
+            font-weight: bold;
+        }
+        .emergency {
+            background-color: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Panduan Pertolongan Pertama</h1>
+    <p class="warning">Informasi ini untuk edukasi umum. Bukan pengganti pelatihan medis. Untuk darurat, hubungi 118/119 segera!</p>
+    
+    <div class="section">
+        <h2>Cari Panduan Situasi Darurat</h2>
+        <input type="text" id="emergencySearch" placeholder="Ketik situasi, misalnya: Luka">
+        <button onclick="searchEmergency()">Cari</button>
+        <div id="emergencyResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>Daftar Situasi Darurat Umum</h2>
+        <ul id="emergencyList"></ul>
+    </div>
+    
+    <div class="emergency">
+        <h3>Nomor Darurat Indonesia</h3>
+        <p>Ambulans: 118<br>Polisi: 110<br>Pemadam Kebakaran: 113<br>Basarnas: 115</p>
+    </div>
+    
+    <script>
+        // Data panduan pertolongan pertama (hardcoded untuk demo)
+        const emergencies = {
+            "Luka": {
+                langkah: [
+                    "Cuci tangan Anda dan korban.",
+                    "Hentikan pendarahan dengan tekanan langsung.",
+                    "Bersihkan luka dengan air bersih dan sabun.",
+                    "Tutup luka dengan perban steril.",
+                    "Ganti perban jika basah atau kotor.",
+                    "Cari bantuan medis jika luka dalam atau terinfeksi."
+                ],
+                catatan: "Jangan gunakan alkohol atau hidrogen peroksida langsung pada luka."
+            },
+            "Patah Tulang": {
+                langkah: [
+                    "Jaga korban tetap tenang dan imobilisasi area yang cedera.",
+                    "Jangan gerakkan tulang yang patah.",
+                    "Gunakan splint (balok kayu atau kain) untuk menyangga.",
+                    "Dinginkan area dengan es jika ada pembengkakan.",
+                    "Hubungi ambulans segera."
+                ],
+                catatan: "Jangan coba luruskan tulang sendiri."
+            },
+            "Tersedak": {
+                langkah: [
+                    "Dorong korban untuk batuk.",
+                    "Jika tidak bisa bernapas, lakukan Heimlich maneuver (tekan perut).",
+                    "Untuk bayi: Balikkan dan tepuk punggung.",
+                    "Jika tidak sadar, lakukan CPR.",
+                    "Hubungi bantuan medis."
+                ],
+                catatan: "Heimlich hanya untuk orang sadar."
+            },
+            "Serangan Jantung": {
+                langkah: [
+                    "Bantu korban duduk atau berbaring dengan nyaman.",
+                    "Berikan aspirin jika tersedia (kunyah 325mg).",
+                    "Hubungi ambulans segera.",
+                    "Jika tidak bernapas, lakukan CPR.",
+                    "Pantau denyut nadi dan pernapasan."
+                ],
+                catatan: "Waktu adalah kunci; jangan tunda."
+            },
+            "Luka Bakar": {
+                langkah: [
+                    "Dinginkan luka dengan air dingin selama 10-15 menit.",
+                    "Jangan pecahkan lepuh.",
+                    "Tutup dengan perban steril.",
+                    "Jangan gunakan es langsung.",
+                    "Cari bantuan medis untuk luka bakar berat."
+                ],
+                catatan: "Luka bakar ringan bisa diobati di rumah."
+            }
+        };
+        
+        // Fungsi pencarian
+        function searchEmergency() {
+            const query = document.getElementById('emergencySearch').value.toLowerCase();
+            const resultDiv = document.getElementById('emergencyResult');
+            resultDiv.innerHTML = '';
+            
+            for (const [key, value] of Object.entries(emergencies)) {
+                if (key.toLowerCase().includes(query)) {
+                    resultDiv.innerHTML += `
+                        <h3>${key}</h3>
+                        <ol>
+                            ${value.langkah.map(step => `<li>${step}</li>`).join('')}
+                        </ol>
+                        <p><strong>Catatan:</strong> ${value.catatan}</p>
+                    `;
+                }
+            }
+            if (!resultDiv.innerHTML) {
+                resultDiv.innerHTML = '<p>Situasi tidak ditemukan. Coba kata kunci lain.</p>';
+            }
+        }
+        
+        // Tampilkan daftar lengkap
+        const emergencyList = document.getElementById('emergencyList');
+        for (const key in emergencies) {
+            const li = document.createElement('li');
+            li.textContent = key;
+            li.onclick = () => {
+                document.getElementById('emergencySearch').value = key;
+                searchEmergency();
+            };
+            emergencyList.appendChild(li);
+        }
+    </script>
+</body>
+</html>
